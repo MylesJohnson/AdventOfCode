@@ -10,7 +10,7 @@
         }
 
         public override ValueTask<string> Solve_1() => new($"{Solve_1_Third_Approach()}");
-        public override ValueTask<string> Solve_2() => new($"{Solve_2_First_Approach()}");
+        public override ValueTask<string> Solve_2() => new($"{Solve_2_Second_Approach()}");
 
         private int Solve_1_First_Approach()
         {
@@ -205,6 +205,13 @@
                 current = next;
             }
             return result;
+        }
+
+        private int Solve_2_Second_Approach()
+        {
+            // Every move can optimally be 6, except when we need to move to the next color, which only 5.
+            // 5 transitions, so minus 5.
+            return _input[0].Length * 6 - 5;
         }
     }
 }
